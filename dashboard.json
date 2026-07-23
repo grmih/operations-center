@@ -1,0 +1,161 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "liveNow": false,
+  "links": [],
+  "panels": [],
+  "refresh": "30s",
+  "schemaVersion": 40,
+  "style": "dark",
+  "tags": [
+    "operations-center",
+    "rke2",
+    "rancher",
+    "prometheus",
+    "loki"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "site",
+        "label": "Site",
+        "type": "query",
+        "hide": 0,
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(site)",
+        "query": {
+          "query": "label_values(site)",
+          "refId": "SiteVariable"
+        },
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "includeAll": true,
+        "multi": true
+      },
+      {
+        "name": "cluster",
+        "label": "Cluster",
+        "type": "query",
+        "hide": 0,
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(cluster)",
+        "query": {
+          "query": "label_values(cluster)",
+          "refId": "ClusterVariable"
+        },
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "includeAll": true,
+        "multi": true
+      },
+      {
+        "name": "namespace",
+        "label": "Namespace",
+        "type": "query",
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(namespace)",
+        "query": {
+          "query": "label_values(namespace)",
+          "refId": "NamespaceVariable"
+        },
+        "includeAll": true,
+        "multi": true
+      },
+      {
+        "name": "application",
+        "label": "Application",
+        "type": "query",
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(application)",
+        "query": {
+          "query": "label_values(application)",
+          "refId": "ApplicationVariable"
+        },
+        "includeAll": true,
+        "multi": true
+      },
+      {
+        "name": "component",
+        "label": "Component",
+        "type": "query",
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(component)",
+        "query": {
+          "query": "label_values(component)",
+          "refId": "ComponentVariable"
+        },
+        "includeAll": true,
+        "multi": true
+      },
+      {
+        "name": "severity",
+        "label": "Severity",
+        "type": "query",
+        "refresh": 2,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "definition": "label_values(severity)",
+        "query": {
+          "query": "label_values(severity)",
+          "refId": "SeverityVariable"
+        },
+        "includeAll": true,
+        "multi": true
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Operations Center",
+  "uid": "operations-center",
+  "version": 1
+}
